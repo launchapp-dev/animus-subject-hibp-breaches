@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-hibp-breaches"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Have I Been Pwned breach catalogue subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-hibp-breaches"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "hibp.breach/list",
+  "hibp.breach/get",
+  "hibp.breach/schema",
+  "health/check",
+]
+subject_kinds = ["hibp.breach"]
+
+[[env]]
+key = "HIBP_API_URL"
+description = "Optional HIBP API base URL. Defaults to https://haveibeenpwned.com/api/v3."
+required = false
+
+[[env]]
+key = "HIBP_WEB_URL"
+description = "Optional HIBP web base URL. Defaults to https://haveibeenpwned.com."
+required = false
+
+[[env]]
+key = "HIBP_DOMAIN"
+description = "Optional breach domain filter such as adobe.com."
+required = false
+
+[[env]]
+key = "HIBP_DATA_CLASS"
+description = "Optional breached data class filter such as Email addresses or Passwords."
+required = false
+
+[[env]]
+key = "HIBP_QUERY"
+description = "Optional local text query applied to breach metadata."
+required = false
+
+[[env]]
+key = "HIBP_INCLUDE_UNVERIFIED"
+description = "Set to false to exclude unverified breaches. Defaults to true."
+required = false
+
+[[env]]
+key = "HIBP_LIMIT"
+description = "Optional list page size from 1 to 500. Defaults to 100."
+required = false
